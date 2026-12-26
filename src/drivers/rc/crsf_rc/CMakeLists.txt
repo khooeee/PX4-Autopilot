@@ -63,3 +63,20 @@ px4_add_unit_gtest(
 		QueueBuffer.cpp
 		Crc8.cpp
 	)
+
+if(TARGET fuzztest::fuzztest)
+	px4_add_unit_gtest(
+		SRC crsf_rc_fuzz_tests.cpp
+		EXTRA_SRCS
+			CrsfParser.cpp
+			QueueBuffer.cpp
+			Crc8.cpp
+		COMPILE_FLAGS
+			# These warnings come from within fuzztest
+			-Wno-float-equal
+			-Wno-sign-compare
+			-Wno-shadow
+			-Wno-extra
+			-Wno-non-template-friend
+		)
+endif()
